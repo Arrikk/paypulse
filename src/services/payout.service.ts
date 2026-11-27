@@ -1,3 +1,11 @@
-import { env } from "../config/env.js"; import { placeHold,captureHold,releaseHold } from "./wallet.service.js";
-export async function initiatePayout(x:{customerId:string;walletId:string;amountMinor:number;currency:"USD";destination:Record<string,unknown>;idempotencyKey:string}){if(env.PAYMENT_PROVIDER==="disabled")throw Object.assign(new Error("No verified USD payout provider is configured."),{statusCode:503});const reference=`payout:${x.idempotencyKey}`;const hold=await placeHold({customerId:x.customerId,walletId:x.walletId,amountMinor:x.amountMinor,currency:x.currency,reference,idempotencyKey:x.idempotencyKey,reason:"payout"});return{status:"held_pending_provider",reference,hold};}
-export async function settlePayout(x:{customerId:string;walletId:string;holdId:string;providerSucceeded:boolean;reference:string}){return x.providerSucceeded?captureHold(x.customerId,x.walletId,x.holdId,x.reference):releaseHold(x.customerId,x.walletId,x.holdId,"provider-failed:"+x.reference);}
+import { env } from "../config/env.js";
+
+// Fail closed: the workspace has no verified USD payout adapter yet.
+// Do not place a wallet hold until a provider adapter and signed callbacks exist.
+export async function initiatePayout(_input:{customerId:string;walletId:string;amountMinor:number;currency:"USD";destination:Record<string,unknown>;idempotencyKey:string}){
+  const provider=env.PAYMENT_PROVIDER;
+  throw Object.assign(new Error(`USD payout is not enabled. Configure and verify a USD-capable provider adapter first (current: ${provider}). No wallet funds were held.`),{statusCode:503});
+}
+export async function settlePayout(_input:{customerId:string;walletId:string;holdId:string;providerSucceeded:boolean;reference:string}){
+  throw Object.assign(new Error("Payout settlement is unavailable until a provider adapter is configured."),{statusCode:503});
+}
