@@ -2,9 +2,9 @@
 
 Node.js + TypeScript + Express backend for SaaS billing, customer onboarding, USD wallets, payout orchestration, support memory and verified webhooks. Cliodot provides identity, commercial, event, ledger and unified API infrastructure.
 
-## Cliodot resources
+## Cliodot setup
 
-A dedicated `paypulse` project contains PayPulse Identity, Auth, Commercial, Events, Webhooks and one Surface gateway. USD ledger unit is configured with precision 2. The Surface SDK is enabled, Identity is linked, and API-key authentication is enabled for HTTP access.
+A dedicated `paypulse` project contains PayPulse Identity, Auth, Commercial, Events, Webhooks and one Surface gateway. The Surface SDK is enabled, linked to PayPulse Identity, and HTTP API-key authentication is enabled. The USD ledger unit is configured with precision 2. A Starter plan exists without a price; set commercial pricing before selling subscriptions.
 
 ## Money safety
 
@@ -21,15 +21,15 @@ Health: `GET /health`. API prefix: `/api/v1`.
 
 ## API
 
-- `POST /signup`
-- `POST /invoices`
-- `POST /wallets/hold`
-- `POST /wallets/holds/:holdId/capture`
-- `POST /wallets/holds/:holdId/release`
-- `POST /payouts`
-- `GET /support/recall?customerId=...&q=...`
-- `POST /webhooks/cliodot`
+- `POST /signup` (public onboarding)
+- `POST /invoices` (authenticated; creates a local draft invoice)
+- `POST /wallets/hold` (authenticated)
+- `POST /wallets/holds/:holdId/capture` (authenticated)
+- `POST /wallets/holds/:holdId/release` (authenticated)
+- `POST /payouts` (authenticated; disabled until a verified USD provider is configured)
+- `GET /support/recall?customerId=...&q=...` (authenticated; requires a PayPulse Memory app)
+- `POST /webhooks/cliodot` (HMAC signature verified)
 
 ## Production gates
 
-Map the named capabilities in `src/integrations/cliodot` into the PayPulse Surface catalog, retrieve runtime keys in the portal, configure customer authentication and tenant authorization, add idempotency and audit enforcement, add a verified webhook domain, and connect a verified USD payout provider. Connector secrets remain in Cliodot and are never committed here.
+Map the named capabilities in `src/integrations/cliodot` into the PayPulse Surface catalog, retrieve runtime keys in the portal, finish customer-to-tenant authorization and idempotency/audit enforcement, provision a PayPulse-scoped Memory app, add a verified webhook domain, and connect a verified USD payout provider. Connector secrets remain in Cliodot and are never committed here.
