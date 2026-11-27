@@ -1,0 +1,3 @@
+import mongoose,{Schema} from "mongoose";
+const InvoiceSchema=new Schema({invoiceId:{type:String,required:true,unique:true,index:true},customerId:{type:String,required:true,index:true},amountMinor:{type:Number,required:true,min:1},currency:{type:String,enum:["USD"],default:"USD"},description:{type:String,required:true},status:{type:String,enum:["draft","open","paid","void"],default:"draft"},metadata:{type:Schema.Types.Mixed,default:{}}},{timestamps:true});
+export const Invoice=mongoose.model("Invoice",InvoiceSchema);
