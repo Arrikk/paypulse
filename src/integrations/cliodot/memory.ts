@@ -1,0 +1,1 @@
+import { surface } from "./client.js"; export const supportMemory={remember:(customerId:string,text:string,metadata:Record<string,unknown>={})=>surface.supportMemory.store({namespace:`customer:${customerId}`,text,metadata}),recall:(customerId:string,query:string,limit=8)=>surface.supportMemory.search({namespace:`customer:${customerId}`,query,limit})};
