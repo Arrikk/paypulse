@@ -1,0 +1,1 @@
+declare module "cliodot" { export class Surface { constructor(config: Record<string, unknown>); [key: string]: any; } export class Event { constructor(config: Record<string, unknown>); [key: string]: any; } export class Notification { constructor(config: Record<string, unknown>); [key: string]: any; } }
